@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Junior Lab</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <span class="logo">DevOps Junior Lab</span>
+        <span class="subtitle">Praktyczne zadania dla przyszłych DevOps Engineerów</span>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Zostań DevOps Engineerem</h1>
+            <p>Praktyczne zadania z AWS, Azure, Terraform, Proxmox i Kubernetes. Każde zadanie zawiera opis i podpowiedź — ucz się przez działanie!</p>
+        </div>
+
+        <div class="categories">
+            {{range .}}
+            <a href="/category/{{.Slug}}" class="category-card" style="--accent: {{.Color}}">
+                <div class="icon">{{.Icon}}</div>
+                <h2>{{.Name}}</h2>
+                <p class="task-count">{{len .Tasks}} zadań do wykonania</p>
+            </a>
+            {{end}}
+        </div>
+    </div>
+
+    <footer>
+        DevOps Junior Lab &mdash; Ucz się DevOps krok po kroku
+    </footer>
+</body>
+</html>

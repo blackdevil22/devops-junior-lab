@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Name}} — DevOps Junior Lab</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <span class="logo">DevOps Junior Lab</span>
+        <span class="subtitle">{{.Name}}</span>
+    </nav>
+
+    <div class="container">
+        <a href="/" class="back-link">← Wróć do kategorii</a>
+
+        <div class="category-header">
+            <h1>{{.Icon}} {{.Name}}</h1>
+        </div>
+
+        <div class="tasks">
+            {{range .Tasks}}
+            <div class="task-card">
+                <div class="task-header">
+                    <h3><span class="task-number">{{.ID}}</span>{{.Title}}</h3>
+                    <span class="badge {{.Difficulty}}">{{.Difficulty}}</span>
+                </div>
+                <p class="task-desc">{{.Desc}}</p>
+                <button class="hint-toggle" onclick="toggleHint(this)">💡 Pokaż podpowiedź</button>
+                <div class="hint-content">{{.Hint}}</div>
+            </div>
+            {{end}}
+        </div>
+    </div>
+
+    <footer>
+        DevOps Junior Lab &mdash; Ucz się DevOps krok po kroku
+    </footer>
+
+    <script>
+        function toggleHint(btn) {
+            const hint = btn.nextElementSibling;
+            hint.classList.toggle('visible');
+            btn.textContent = hint.classList.contains('visible') ? '🙈 Ukryj podpowiedź' : '💡 Pokaż podpowiedź';
+        }
+    </script>
+</body>
+</html>
